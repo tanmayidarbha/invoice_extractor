@@ -1,0 +1,527 @@
+[
+  {
+    "file": "sample_invoices/invoice_01.pdf",
+    "notes": "Standard clean corporate layout; valid arithmetic.",
+    "expected": {
+      "vendor": "Northstar Cloud Infrastructure Ltd.",
+      "invoice_number": "INV-2025-001",
+      "invoice_date": "2025-01-15",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Dedicated Compute Cluster (m6i.4xlarge)",
+          "quantity": "2",
+          "unit_price": "450.00",
+          "amount": "900.00"
+        },
+        {
+          "description": "Managed PostgreSQL Storage (1 TB)",
+          "quantity": "1",
+          "unit_price": "350.00",
+          "amount": "350.00"
+        },
+        {
+          "description": "24/7 Enterprise Support Plan",
+          "quantity": "1",
+          "unit_price": "200.00",
+          "amount": "200.00"
+        }
+      ],
+      "subtotal": "1450.00",
+      "discount": null,
+      "tax": "116.00",
+      "shipping": null,
+      "total": "1566.00"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_02.pdf",
+    "notes": "European DD/MM/YYYY date with discount and shipping adjustments.",
+    "expected": {
+      "vendor": "Alpine Precision Manufacturing GmbH",
+      "invoice_number": "RE-88412-DE",
+      "invoice_date": "18/02/2025",
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "CNC Aluminum Housing Type-B",
+          "quantity": "10",
+          "unit_price": "120.00",
+          "amount": "1200.00"
+        },
+        {
+          "description": "Stainless Fastener Kit M6",
+          "quantity": "25",
+          "unit_price": "14.00",
+          "amount": "350.00"
+        },
+        {
+          "description": "Anodized Surface Coating",
+          "quantity": "10",
+          "unit_price": "35.50",
+          "amount": "355.00"
+        },
+        {
+          "description": "Quality Calibration Certificate",
+          "quantity": "1",
+          "unit_price": "180.00",
+          "amount": "180.00"
+        }
+      ],
+      "subtotal": "2085.00",
+      "discount": "50.00",
+      "tax": "396.15",
+      "shipping": "35.00",
+      "total": "2466.15"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_03.pdf",
+    "notes": "Deliberate arithmetic error #1: printed total 240.00 instead of 249.60.",
+    "expected": {
+      "vendor": "BrightLeaf Office Supplies",
+      "invoice_number": "BL-2025/093",
+      "invoice_date": "Feb 24, 2025",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Ergonomic Mesh Task Chair",
+          "quantity": "2",
+          "unit_price": "95.00",
+          "amount": "190.00"
+        },
+        {
+          "description": "Recycled Copy Paper (Case of 10)",
+          "quantity": "1",
+          "unit_price": "40.00",
+          "amount": "40.00"
+        }
+      ],
+      "subtotal": "230.00",
+      "discount": null,
+      "tax": "19.60",
+      "shipping": null,
+      "total": "240.00"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_04.pdf",
+    "notes": "UK GBP invoice with dark header banner and named-month date.",
+    "expected": {
+      "vendor": "Thameside Legal Advisory LLP",
+      "invoice_number": "TL-4409",
+      "invoice_date": "05 March 2025",
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Commercial Contract Review (Hours)",
+          "quantity": "6",
+          "unit_price": "350.00",
+          "amount": "2100.00"
+        },
+        {
+          "description": "IP Trademark Filing Fee",
+          "quantity": "2",
+          "unit_price": "400.00",
+          "amount": "800.00"
+        },
+        {
+          "description": "Compliance Advisory Memo",
+          "quantity": "1",
+          "unit_price": "300.00",
+          "amount": "300.00"
+        }
+      ],
+      "subtotal": "3200.00",
+      "discount": null,
+      "tax": "640.00",
+      "shipping": null,
+      "total": "3840.00"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_05.pdf",
+    "notes": "Contains ambiguous numeric date 03/04/2025 (Mar 4 vs Apr 3).",
+    "expected": {
+      "vendor": "Pacific Rim Freight & Logistics",
+      "invoice_number": "PRF-25-7710",
+      "invoice_date": "03/04/2025",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Ocean Container FCL Handling",
+          "quantity": "1",
+          "unit_price": "1250.00",
+          "amount": "1250.00"
+        },
+        {
+          "description": "Customs Brokerage Clearance",
+          "quantity": "1",
+          "unit_price": "350.00",
+          "amount": "350.00"
+        },
+        {
+          "description": "Pallet Shrink-Wrap & Inspection",
+          "quantity": "4",
+          "unit_price": "50.00",
+          "amount": "200.00"
+        }
+      ],
+      "subtotal": "1800.00",
+      "discount": null,
+      "tax": "144.00",
+      "shipping": "120.00",
+      "total": "2064.00"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_06.pdf",
+    "notes": "INR currency with 18% GST and slash-separated invoice ID.",
+    "expected": {
+      "vendor": "Deccan Hardware & Tools Pvt Ltd",
+      "invoice_number": "DHT/24-25/318",
+      "invoice_date": "2025-03-19",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "Industrial Torque Wrench Set",
+          "quantity": "5",
+          "unit_price": "1500.00",
+          "amount": "7500.00"
+        },
+        {
+          "description": "Heavy Duty Steel Workbench",
+          "quantity": "1",
+          "unit_price": "3200.00",
+          "amount": "3200.00"
+        },
+        {
+          "description": "Safety Goggles Pack (12 pcs)",
+          "quantity": "3",
+          "unit_price": "400.00",
+          "amount": "1200.00"
+        },
+        {
+          "description": "Insulated Screwdriver Kit",
+          "quantity": "2",
+          "unit_price": "300.00",
+          "amount": "600.00"
+        }
+      ],
+      "subtotal": "12500.00",
+      "discount": null,
+      "tax": "2250.00",
+      "shipping": null,
+      "total": "14750.00"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_07.pdf",
+    "notes": "Receipt-style layout with missing tax field (should remain null, not 0).",
+    "expected": {
+      "vendor": "Harborview Bistro & Catering",
+      "invoice_number": "RCPT-9021",
+      "invoice_date": "03-22-2025",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Executive Lunch Platter",
+          "quantity": "5",
+          "unit_price": "22.00",
+          "amount": "110.00"
+        },
+        {
+          "description": "Sparkling Water Carafe",
+          "quantity": "4",
+          "unit_price": "5.00",
+          "amount": "20.00"
+        },
+        {
+          "description": "Artisan Pastry Assortment",
+          "quantity": "1",
+          "unit_price": "15.00",
+          "amount": "15.00"
+        }
+      ],
+      "subtotal": "145.00",
+      "discount": null,
+      "tax": null,
+      "shipping": null,
+      "total": "145.00"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_08.pdf",
+    "notes": "Deliberate arithmetic error #2: line 1 printed 650.00 instead of 4 x 150.00 = 600.00.",
+    "expected": {
+      "vendor": "Solstice Creative Studio",
+      "invoice_number": "SCS-118",
+      "invoice_date": "2025-04-02",
+      "currency": "CAD",
+      "line_items": [
+        {
+          "description": "Brand Identity Sprint (Days)",
+          "quantity": "4",
+          "unit_price": "150.00",
+          "amount": "650.00"
+        },
+        {
+          "description": "Interactive Prototype Delivery",
+          "quantity": "1",
+          "unit_price": "500.00",
+          "amount": "500.00"
+        }
+      ],
+      "subtotal": "1150.00",
+      "discount": null,
+      "tax": "149.50",
+      "shipping": null,
+      "total": "1299.50"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_09.pdf",
+    "notes": "5 line items, dot-separated ISO date, discount applied before tax.",
+    "expected": {
+      "vendor": "Nordic Timber & Millwork AB",
+      "invoice_number": "NT-2025-604",
+      "invoice_date": "2025.04.10",
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "Kiln-Dried Birch Planks (m3)",
+          "quantity": "4",
+          "unit_price": "620.00",
+          "amount": "2480.00"
+        },
+        {
+          "description": "Oak Veneer Panels",
+          "quantity": "8",
+          "unit_price": "110.00",
+          "amount": "880.00"
+        },
+        {
+          "description": "Marine Grade Wood Adhesive",
+          "quantity": "6",
+          "unit_price": "45.00",
+          "amount": "270.00"
+        },
+        {
+          "description": "Precision Cross-Cut Milling",
+          "quantity": "3",
+          "unit_price": "130.00",
+          "amount": "390.00"
+        },
+        {
+          "description": "Eco Packaging Crate",
+          "quantity": "2",
+          "unit_price": "50.00",
+          "amount": "100.00"
+        }
+      ],
+      "subtotal": "4120.00",
+      "discount": "120.00",
+      "tax": "800.00",
+      "shipping": null,
+      "total": "4800.00"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_10.pdf",
+    "notes": "Missing invoice_number field to test missing-field warning.",
+    "expected": {
+      "vendor": "Metro Courier Express",
+      "invoice_number": null,
+      "invoice_date": "April 14, 2025",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Same-Day Downtown Document Delivery",
+          "quantity": "3",
+          "unit_price": "25.00",
+          "amount": "75.00"
+        },
+        {
+          "description": "Priority Evening Surcharge",
+          "quantity": "1",
+          "unit_price": "20.00",
+          "amount": "20.00"
+        }
+      ],
+      "subtotal": "95.00",
+      "discount": null,
+      "tax": "7.60",
+      "shipping": null,
+      "total": "102.60"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_11.pdf",
+    "notes": "Deliberate arithmetic error #3: printed total 2697.00 instead of 2637.00 (+60.00).",
+    "expected": {
+      "vendor": "Crestline Medical Equipment Co.",
+      "invoice_number": "CME-77821",
+      "invoice_date": "25/04/2025",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Digital Blood Pressure Monitor",
+          "quantity": "6",
+          "unit_price": "180.00",
+          "amount": "1080.00"
+        },
+        {
+          "description": "Pulse Oximeter Clinical Pro",
+          "quantity": "12",
+          "unit_price": "85.00",
+          "amount": "1020.00"
+        },
+        {
+          "description": "Disposable Sensor Probe Box",
+          "quantity": "4",
+          "unit_price": "75.00",
+          "amount": "300.00"
+        }
+      ],
+      "subtotal": "2400.00",
+      "discount": null,
+      "tax": "192.00",
+      "shipping": "45.00",
+      "total": "2697.00"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_12.pdf",
+    "notes": "Image-only scanned PDF with no text layer; exercises Tesseract OCR fallback.",
+    "expected": {
+      "vendor": "Kobe Robotics Components KK",
+      "invoice_number": "KR-2025-883",
+      "invoice_date": "2025-05-01",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Brushless Servo Actuator 400W",
+          "quantity": "4",
+          "unit_price": "650.00",
+          "amount": "2600.00"
+        },
+        {
+          "description": "Optical Rotary Encoder 2048 PPR",
+          "quantity": "5",
+          "unit_price": "140.00",
+          "amount": "700.00"
+        },
+        {
+          "description": "Shielded CAN-Bus Harness (5m)",
+          "quantity": "6",
+          "unit_price": "50.00",
+          "amount": "300.00"
+        }
+      ],
+      "subtotal": "3600.00",
+      "discount": null,
+      "tax": "360.00",
+      "shipping": null,
+      "total": "3960.00"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_13.pdf",
+    "notes": "Lump-sum service lines without quantity or unit price columns.",
+    "expected": {
+      "vendor": "Maple Ridge Landscaping",
+      "invoice_number": "MRL-512",
+      "invoice_date": "05/19/2025",
+      "currency": "CAD",
+      "line_items": [
+        {
+          "description": "Spring Grounds Cleanup & Mulching",
+          "quantity": null,
+          "unit_price": null,
+          "amount": "450.00"
+        },
+        {
+          "description": "Irrigation Line Pressure Check",
+          "quantity": null,
+          "unit_price": null,
+          "amount": "300.00"
+        }
+      ],
+      "subtotal": "750.00",
+      "discount": null,
+      "tax": "97.50",
+      "shipping": null,
+      "total": "847.50"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_14.pdf",
+    "notes": "Executive banner layout with DD-MM-YYYY date and discount.",
+    "expected": {
+      "vendor": "Vanguard Cybersecurity Audits",
+      "invoice_number": "VCA-2025-19",
+      "invoice_date": "29-05-2025",
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "External Penetration Testing",
+          "quantity": "1",
+          "unit_price": "3500.00",
+          "amount": "3500.00"
+        },
+        {
+          "description": "Cloud IAM Configuration Review",
+          "quantity": "1",
+          "unit_price": "2000.00",
+          "amount": "2000.00"
+        }
+      ],
+      "subtotal": "5500.00",
+      "discount": "500.00",
+      "tax": "1000.00",
+      "shipping": null,
+      "total": "6000.00"
+    }
+  },
+  {
+    "file": "sample_invoices/invoice_15.pdf",
+    "notes": "Four-item field maintenance invoice with shipping fee.",
+    "expected": {
+      "vendor": "Sunbelt Solar Maintenance",
+      "invoice_number": "SSM-3094",
+      "invoice_date": "Jun 03, 2025",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Inverter Diagnostics & Firmware Update",
+          "quantity": "2",
+          "unit_price": "190.00",
+          "amount": "380.00"
+        },
+        {
+          "description": "Photovoltaic Array Cleaning",
+          "quantity": "4",
+          "unit_price": "90.00",
+          "amount": "360.00"
+        },
+        {
+          "description": "DC Combiner Fuse Replacement",
+          "quantity": "4",
+          "unit_price": "35.00",
+          "amount": "140.00"
+        },
+        {
+          "description": "Thermal Hotspot Inspection",
+          "quantity": "1",
+          "unit_price": "100.00",
+          "amount": "100.00"
+        }
+      ],
+      "subtotal": "980.00",
+      "discount": null,
+      "tax": "80.00",
+      "shipping": "20.00",
+      "total": "1080.00"
+    }
+  }
+]

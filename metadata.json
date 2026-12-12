@@ -1,0 +1,6 @@
+{
+  "name": "InvoiceIQ – AI Invoice Data Extractor",
+  "description": "AI-powered invoice and receipt data extraction system built with Python, Streamlit, Google Gemini, Pydantic v2, PyMuPDF, and Tesseract OCR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
